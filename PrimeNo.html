@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Numbers</title>
+    <style>
+        body{
+            background-color: rgb(168, 206, 127);
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        #container{
+            border: 1px solid black;
+            background-color: rgb(228, 88, 88);
+            padding: 20px;
+            margin: 100px auto;
+            width: 400px;
+            border-radius: 20px;
+        }
+        button{
+            border-radius: 25px;
+            height: 50px;
+            width: 150px;
+            margin-top: 20px;
+        }
+        button:hover{
+            background-color: antiquewhite;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>Prime Numbers from 1 to 100</h2>
+        <button onclick="findPrimes()">Show Primes</button>
+        <p id="para"></p>
+    </div>
+
+    <script>
+        function isPrime(num) {
+            if(num < 2) return false;
+            for(let i = 2; i <= Math.sqrt(num); i++){
+                if(num % i === 0){
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function findPrimes(){
+            let primes = [];
+            for(let i=1; i<=100; i++){
+                if(isPrime(i)){
+                    primes.push(i);
+                }
+            }
+            document.getElementById("para").innerHTML = "Prime Numbers (1-100): <br>" + primes.join(", ");
+        }
+    </script>
+</body>
+</html>
